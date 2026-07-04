@@ -48,11 +48,21 @@ export default function Home() {
               <Link
                 key={pkg.slug}
                 href={`/leistungen/${pkg.slug}`}
-                className="group flex flex-col rounded-xl border border-border bg-white p-6 transition-colors hover:border-accent-dark hover:bg-accent-dark"
+                className={`group relative flex flex-col rounded-xl border bg-white p-6 transition-colors hover:border-accent-dark hover:bg-accent-dark ${
+                  pkg.beliebt ? "border-accent" : "border-border"
+                }`}
               >
+                {pkg.beliebt && (
+                  <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white group-hover:bg-white group-hover:text-accent-dark">
+                    Beliebteste Wahl
+                  </span>
+                )}
                 <h3 className="text-lg font-semibold group-hover:text-white">
                   {pkg.title}
                 </h3>
+                <p className="mt-1 text-sm font-medium text-accent group-hover:text-white">
+                  {pkg.tagline}
+                </p>
                 <p className="mt-2 flex-1 text-sm text-muted group-hover:text-white/90">
                   {pkg.kurzbeschreibung}
                 </p>
